@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' version '8.11.1' }
+android {
+  namespace 'up'
+  compileSdk 35
+  defaultConfig { applicationId 'my.uploader'; minSdk 30; targetSdk 34; versionCode 6; versionName '1.4' }
+  buildFeatures { buildConfig true }
+  signingConfigs { mine { def k = rootProject.file('signing/key.properties'); if (k.exists()) { def p = new Properties(); k.withInputStream { p.load(it) }; storeFile rootProject.file('signing/uploader.jks'); storePassword p.password; keyAlias 'uploader'; keyPassword p.password } } }
+  buildTypes { debug { manifestPlaceholders = [http: 'true'] }; release { manifestPlaceholders = [http: 'false']; signingConfig signingConfigs.mine } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  lint { abortOnError false; checkReleaseBuilds false }
+}
+dependencies {
+  // On purpose: nothing else in here. No Firebase, no analytics, no ads. Nothing that could "phone home".
+  implementation project(':core')
+  implementation 'dev.rikka.shizuku:api:13.1.5'      // the switch helper. It has no internet code in it.
+  implementation 'dev.rikka.shizuku:provider:13.1.5'
+}

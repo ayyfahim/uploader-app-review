@@ -1,0 +1,17 @@
+{
+ "title": "My video title",
+ "description": "What the video is about",
+ "tags": ["tag one", "tag two"],
+ "category": "22",
+ "visibility": "schedule",
+ "publishAt": "2035-01-31T18:00:00Z",
+ "madeForKids": false,
+ "aiContent": true,
+ "paidPromotion": false,
+ "notifySubscribers": true,
+ "embeddable": true,
+ "showLikes": true,
+ "license": "youtube",
+ "language": "en",
+ "audioLanguage": "en"
+}

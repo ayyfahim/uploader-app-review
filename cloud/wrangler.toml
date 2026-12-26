@@ -1,0 +1,6 @@
+name = "mailbox"
+main = "mailbox-worker.js"
+compatibility_date = "2026-01-01"
+[[r2_buckets]]
+binding = "BOX"
+bucket_name = "mailbox"

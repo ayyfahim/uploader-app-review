@@ -1,0 +1,22 @@
+# Secrets: never put these in the repo
+signing/
+*.jks
+key.properties
+*secrets*.json
+a52-*.json
+phone*.json
+*code*.txt
+.env*
+local.properties
+# Made by the computer
+build/
+.gradle/
+.kotlin/
+__pycache__/
+*.apk
+cover-screen.png
+/private/
+claude-key.txt
+user.json
+.wrangler/
+!.env.example
